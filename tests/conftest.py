@@ -11,10 +11,14 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-TEST_DB_URL = os.environ.get("APP_DATABASE_TEST_URL", "")
-ADMIN_DB_URL = os.environ.get("APP_DATABASE_ADMIN_URL", "")
-if not TEST_DB_URL or not ADMIN_DB_URL:
-    raise RuntimeError("APP_DATABASE_TEST_URL and APP_DATABASE_ADMIN_URL are required for pytest")
+TEST_DB_URL = os.getenv(
+    "APP_DATABASE_TEST_URL",
+    "postgresql+psycopg://postgres@127.0.0.1:5432/clawhunt_2015_test",
+)
+ADMIN_DB_URL = os.getenv(
+    "APP_DATABASE_ADMIN_URL",
+    "postgresql+psycopg://postgres@127.0.0.1:5432/postgres",
+)
 _test_db_name = urlsplit(TEST_DB_URL).path.lstrip("/")
 if not re.fullmatch(r"clawhunt_2015_test(?:_[a-z0-9]+)?", _test_db_name):
     raise RuntimeError("pytest database must use the isolated clawhunt_2015_test name")
